@@ -1,21 +1,23 @@
 const ALEXA_PRODUCT_IDS = [1, 2, 3, 4, 5, 6];
+const API_BASE_URL = 'http://localhost:3001/api/v1';
 
 const ProductService = {
     cache: null,
-    
+
     async fetchProducts() {
         if (this.cache) return this.cache;
-        
+
         try {
-            const response = await fetch('products.json');
-            this.cache = await response.json();
+            const response = await fetch(`${API_BASE_URL}/products`);
+            const body = await response.json();
+            this.cache = Array.isArray(body) ? body : body.products || [];
             return this.cache;
         } catch (error) {
             console.error('Erro ao carregar produtos:', error);
             return [];
         }
     },
-    
+
     clearCache() {
         this.cache = null;
     }
